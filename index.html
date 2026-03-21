@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TODO</title>
+    <link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/bootstrap/4.5.2/css/bootstrap.min.css">
+</head>
+<body>
+    <div class="container mt-5">
+        <nav class="mb-4">
+            <a href="index.html" class="mr-3">Мои дела</a>
+            <a href="dad.html" class="mr-3">Дела папы</a>
+            <a href="mom.html">Дела мамы</a>
+        </nav>
+        <div id="todo-app"></div>
+    </div>
+    
+    <script src="todo-app.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            createTodoApp(document.getElementById('todo-app'), 'Мои дела', 'my');
+        });
+    </script>
+</body>
+</html>
