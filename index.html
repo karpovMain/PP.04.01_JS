@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Список студентов</title>
+    <style>
+        body { font-family: sans-serif; padding: 20px; }
+        .section { margin-bottom: 30px; border: 1px solid #ccc; padding: 15px; }
+        label { display: block; margin-top: 10px; }
+        input { padding: 5px; width: 200px; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #ccc; padding: 8px; text-align: left; }
+        th { cursor: pointer; background: #eee; }
+        .error { color: red; }
+    </style>
+</head>
+<body>
+    <!-- Этап 1. Создайте верстку элементов, которые будут статичны (неизменны).  -->
+    <h1>Список студентов</h1>
+
+    <div class="section">
+        <h3>Добавить студента</h3>
+        <form id="addStudentForm">
+            <label>Фамилия: <input type="text" id="surname" required></label>
+            <label>Имя: <input type="text" id="name" required></label>
+            <label>Отчество: <input type="text" id="patronymic" required></label>
+            <label>Дата рождения: <input type="date" id="birthDate" required></label>
+            <label>Год начала обучения: <input type="number" id="startYear" required></label>
+            <label>Факультет: <input type="text" id="faculty" required></label>
+            
+            <ul id="errorMessages" class="error"></ul>
+            
+            <button type="submit" style="margin-top: 10px;">Добавить студента</button>
+        </form>
+    </div>
+
+    <div class="section">
+        <h3>Фильтры</h3>
+        <label>Ф.И.О.: <input type="text" id="filterFIO"></label>
+        <label>Факультет: <input type="text" id="filterFaculty"></label>
+        <label>Год начала: <input type="number" id="filterStartYear"></label>
+        <label>Год окончания: <input type="number" id="filterEndYear"></label>
+    </div>
+
+    <div class="section">
+        <h3>Таблица студентов</h3>
+        <table>
+            <thead>
+                <tr>
+                    <th data-sort="fio">Ф.И.О.</th>
+                    <th data-sort="faculty">Факультет</th>
+                    <th data-sort="birthDate">Дата рождения и возраст</th>
+                    <th data-sort="startYear">Годы обучения</th>
+                </tr>
+            </thead>
+            <tbody id="studentsTableBody">
+
+            </tbody>
+        </table>
+    </div>
+    
+    <script src="main.js"></script>
+</body>
+</html>
